@@ -1,0 +1,19 @@
+{
+  "seeds": [
+    17,
+    42,
+    73
+  ],
+  "epochs": 10,
+  "batch_clips": 5,
+  "lr": 0.0003,
+  "pretrained_lr": 0.00003,
+  "window": 8,
+  "absolute_weight": 1,
+  "relative_weight": 0.5,
+  "velocity_weight": 0.35,
+  "acceleration_weight": 0.1,
+  "rotation_weight": 2,
+  "deploy_seed": 17,
+  "selection": "Choose the best validation epoch per seed. F3 must improve validation, new and old mean absolute and relative MPJPE with no more than 2% acceleration regression, else F2. No new tuning on test."
+}

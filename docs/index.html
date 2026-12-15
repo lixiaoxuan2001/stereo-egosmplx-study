@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stereo EgoSMPLX · 下视双目人体重建</title>
+<meta name="description" content="在浏览器里旋转查看 UnrealEgo-RW 双目视频重建的 SMPL-X 人体，并对照单目、双目、时序和几何融合的结果。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<nav><span>UNREALEGO-RW　 /　3D BODY TRACKING</span><a href="https://github.com/lixiaoxuan2001/stereo-egosmplx-study">GitHub 仓库 ↗</a></nav>
+<header><h1>Stereo EgoSMPLX</h1>
+<p>下视双目视频重建　·　共享视觉编码器　·　8 帧因果记忆</p></header>
+<div class="deck">
+<section class="viewer">
+<div class="row"><h2>三维人体</h2><label>片段 <select id="person"><option>S9</option><option>S11</option></select></label></div>
+<div class="screen" id="screen">
+<canvas id="mesh" width="900" height="730" aria-label="SMPL-X 预测网格"></canvas>
+<canvas id="overlay" width="900" height="730" tabindex="0" aria-label="用鼠标或触控拖动旋转，方向键旋转，空格控制播放"></canvas>
+<span id="label"></span><span id="hint">拖动旋转</span>
+<div id="loading" role="status">正在加载三维动作…</div>
+</div>
+<div class="row line"><button id="play" type="button">播放</button><input id="frame" aria-label="当前片段逐帧查看" type="range" min="0" max="99" value="0"><output id="number">1 / 100</output></div>
+<div class="row tools"><button id="reset" type="button">回到正视</button><label><input type="checkbox" id="skeleton" checked>显示关节</label><label id="shapeSwitch"><input type="checkbox" id="neutral">中性体型</label></div>
+<div class="row meta"><span>原预测 MPJPE　<b id="error"></b></span><a id="npz" href="motion/S9.npz" download>下载当前动作参数 ↓</a></div>
+</section>
+<section class="film">
+<div class="row"><h2>双目重建视频</h2><a class="small" href="assets/motion.mp4">单独播放 ↗</a></div>
+<video id="film" controls muted playsinline preload="metadata" poster="assets/S9.jpg"><source src="assets/motion.mp4" type="video/mp4"></video>
+<div class="row legend"><span><i></i>标注</span><span><i></i>F3 预测</span><span class="small">种子 17　/　25 fps</span></div>
+<p>前 4 秒为 S9，后 4 秒为 S11。每段 100 帧，视频与三维视图同步。视图以预测双髋为中心，下载的关节坐标保留左相机绝对位置。</p>
+<p class="note" id="note"></p>
+<p class="small">人物网格由数值预测生成。手指和面部保持中性。视频右侧两种体型使用相同旋转、双髋中心和显示比例。关节标记和误差始终对应原始预测。</p>
+</section>
+</div>
+<noscript>请启用 JavaScript 查看三维网格和表格，也可以直接打开上方 MP4。</noscript>
+<section id="results">
+<div class="row"><h2>单目到双目的三维误差</h2>
+<div class="row tools"><select id="split" aria-label="数据集"><option value="new">主测 · 960 帧</option><option value="old">复验 · 3,000 帧</option><option value="fresh">补充 · 120 帧</option><option value="new_S1">S1 · 480 帧</option><option value="fresh_S1">S1 · 672 帧</option><option value="val">验证 · 3,000 帧</option></select>
+<select id="seed" aria-label="训练种子"><option value="all">三种子均值</option><option value="17">种子 17</option><option value="42">种子 42</option><option value="73">种子 73</option></select></div></div>
+<p id="resultText"></p>
+<div class="scroll"><table id="metrics"></table></div>
+<p class="small">F0 使用经过数据集适配的左目 E4。F1 添加双目平移校正。F2 引入时序，F3 进一步联合训练几何和姿态记忆。绝对、相对、PA、深度及双髋误差均为毫米，加速度误差为毫米/帧²。所有误差越低越好。</p>
+<h3>双膝、双踝、双肘与双腕</h3><div class="scroll"><table id="limbs"></table></div>
+<p class="small">各部位显示双髋中点对齐后的左右侧平均误差。主测与复验均为 S9、S11，不同源序列。S1 无同日训练标定，使用平均外参单列。这里的 13 关节均值与四肢八关节均值衡量不同范围。</p>
+</section>
+<section><h2>运行速度</h2><div class="scroll"><table id="speed"></table></div>
+<p class="small">单张 A100 80 GB 上实测。关节 FPS 含图像预处理，视频 FPS 还含双路解码与参数回传。含网格耗时单独统计，均未计入磁盘写入或可视化渲染。</p></section>
+<footer><a href="https://github.com/lixiaoxuan2001/stereo-egosmplx-study/blob/main/study/baseline.md">基线由来</a><a href="https://github.com/lixiaoxuan2001/stereo-egosmplx-study/blob/main/study/protocol.md">实验协议</a><a href="https://github.com/lixiaoxuan2001/stereo-egosmplx-study/tree/main/results">结果与区间</a><a href="https://github.com/lixiaoxuan2001/stereo-egosmplx-study/tree/main/implementation">模型实现</a></footer>
+</main>
+<script src="data/study.js"></script>
+<script>const get=k=>document.getElementById(k),val=k=>get(k).value;</script>
+<script src="assets/render.js"></script>
+<script src="assets/app.js"></script>
+</body></html>

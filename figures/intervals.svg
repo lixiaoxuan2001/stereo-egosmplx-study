@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="443" viewBox="0 0 1200 443" role="img"><title>配对绝对关节误差变化与 95% 区间</title>
+<rect x="0" y="0" width="1200" height="443" rx="0" fill="#ffffff"/>
+<text x="38" y="45" font-size="27" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">各步对绝对 MPJPE 的影响</text>
+<text x="1162" y="44" font-size="19" font-weight="400" text-anchor="end" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">前者减后者，负值表示误差下降  /  mm</text>
+<line x1="38" y1="67" x2="1160" y2="67" stroke="#d3dfe7" stroke-width="2" stroke-linecap="round"/>
+<text x="173" y="108" font-size="21" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#2759b2">主测 · 960 帧</text>
+<line x1="227.60000000000002" y1="129" x2="227.60000000000002" y2="364" stroke="#d3dfe7" stroke-width="1.7" stroke-linecap="round"/>
+<text x="227.60000000000002" y="394" font-size="18" font-weight="400" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">-2</text>
+<line x1="305.6" y1="129" x2="305.6" y2="364" stroke="#d3dfe7" stroke-width="1.7" stroke-linecap="round"/>
+<text x="305.6" y="394" font-size="18" font-weight="400" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">-1</text>
+<line x1="383.6" y1="129" x2="383.6" y2="364" stroke="#4d6378" stroke-width="1.7" stroke-linecap="round"/>
+<text x="383.6" y="394" font-size="18" font-weight="400" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">0</text>
+<text x="40" y="164" font-size="21" font-weight="700" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#122942">F1 − F0</text>
+<line x1="284.57275816322567" y1="158" x2="363.14956996942885" y2="158" stroke="#2759b2" stroke-width="4" stroke-linecap="round"/>
+<circle cx="317.71566001403505" cy="158" r="7" fill="#2759b2"/>
+<text x="438" y="164" font-size="19" font-weight="400" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#1a3248">-0.84   [-1.27, -0.26]</text>
+<text x="40" y="223" font-size="21" font-weight="700" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#122942">F2 − F1</text>
+<line x1="319.1171488373739" y1="217" x2="393.8077727651423" y2="217" stroke="#2759b2" stroke-width="4" stroke-linecap="round"/>
+<circle cx="353.7972732248886" cy="217" r="7" fill="#2759b2"/>
+<text x="438" y="223" font-size="19" font-weight="400" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#1a3248">-0.38   [-0.83, +0.13]</text>
+<text x="40" y="282" font-size="21" font-weight="700" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#122942">F3 − F2</text>
+<line x1="342.7088132836195" y1="276" x2="374.6667578362368" y2="276" stroke="#2759b2" stroke-width="4" stroke-linecap="round"/>
+<circle cx="355.7709845229431" cy="276" r="7" fill="#2759b2"/>
+<text x="438" y="282" font-size="19" font-weight="400" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#1a3248">-0.36   [-0.52, -0.11]</text>
+<text x="40" y="341" font-size="21" font-weight="700" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#122942">F3 − F0</text>
+<line x1="207.50015874382706" y1="335" x2="338.207818171227" y2="335" stroke="#2759b2" stroke-width="4" stroke-linecap="round"/>
+<circle cx="260.0839177618667" cy="335" r="7" fill="#2759b2"/>
+<text x="438" y="341" font-size="19" font-weight="400" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#1a3248">-1.58   [-2.26, -0.58]</text>
+<text x="684" y="108" font-size="21" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#00755b">复验 · 3,000 帧</text>
+<line x1="738.6" y1="129" x2="738.6" y2="364" stroke="#d3dfe7" stroke-width="1.7" stroke-linecap="round"/>
+<text x="738.6" y="394" font-size="18" font-weight="400" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">-2</text>
+<line x1="816.6" y1="129" x2="816.6" y2="364" stroke="#d3dfe7" stroke-width="1.7" stroke-linecap="round"/>
+<text x="816.6" y="394" font-size="18" font-weight="400" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">-1</text>
+<line x1="894.6" y1="129" x2="894.6" y2="364" stroke="#4d6378" stroke-width="1.7" stroke-linecap="round"/>
+<text x="894.6" y="394" font-size="18" font-weight="400" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">0</text>
+<line x1="798.3280946439872" y1="158" x2="878.2109276253566" y2="158" stroke="#00755b" stroke-width="4" stroke-linecap="round"/>
+<circle cx="840.4202779130941" cy="158" r="7" fill="#00755b"/>
+<text x="949" y="164" font-size="19" font-weight="400" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#1a3248">-0.69   [-1.23, -0.21]</text>
+<line x1="805.909321216533" y1="217" x2="854.8902237266669" y2="217" stroke="#00755b" stroke-width="4" stroke-linecap="round"/>
+<circle cx="832.0270475013189" cy="217" r="7" fill="#00755b"/>
+<text x="949" y="223" font-size="19" font-weight="400" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#1a3248">-0.80   [-1.14, -0.51]</text>
+<line x1="845.0949827571782" y1="276" x2="870.3269505276003" y2="276" stroke="#00755b" stroke-width="4" stroke-linecap="round"/>
+<circle cx="857.9533133150055" cy="276" r="7" fill="#00755b"/>
+<text x="949" y="282" font-size="19" font-weight="400" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#1a3248">-0.47   [-0.63, -0.31]</text>
+<line x1="697.1677093315642" y1="335" x2="782.8277011704777" y2="335" stroke="#00755b" stroke-width="4" stroke-linecap="round"/>
+<circle cx="741.2006387294184" cy="335" r="7" fill="#00755b"/>
+<text x="949" y="341" font-size="19" font-weight="400" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#1a3248">-1.97   [-2.53, -1.43]</text>
+<text x="38" y="427" font-size="16" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">点为均值，横线为按人物内源序列重采样的 95% 区间。</text>
+</svg>

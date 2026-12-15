@@ -1,0 +1,11 @@
+{
+  "selected": "F3",
+  "seed": 17,
+  "F3_pass": {
+    "val": true,
+    "new": true,
+    "old": true
+  },
+  "rule": "Choose the best validation epoch per seed. F3 must improve validation, new and old mean absolute and relative MPJPE with no more than 2% acceleration regression, else F2. No new tuning on test.",
+  "max_F2_vs_B23D1_mm": 0.000373719217350299
+}

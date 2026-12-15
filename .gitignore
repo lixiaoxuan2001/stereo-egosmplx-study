@@ -1,0 +1,15 @@
+__pycache__/
+.ruff_cache/
+.pytest_cache/
+.venv/
+.DS_Store
+*.pt
+*.pth
+*.tar
+*.npz
+!docs/motion/S9.npz
+!docs/motion/S11.npz
+implementation/checkpoints/
+implementation/cache/
+implementation/results/
+implementation/assets/

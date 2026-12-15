@@ -1,0 +1,6 @@
+*.mp4 binary
+*.npz binary
+*.png binary
+*.jpg binary
+*.pdf binary
+docs/data/*.js -diff linguist-generated=true
