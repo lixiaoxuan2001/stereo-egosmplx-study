@@ -23,7 +23,7 @@ function ensure(name){
 }
 let request=0, ready=false, raf=0, fallback=false, offlineTime=0;
 const offset=()=>val('person')==='S9'?0:4;
-function redraw(){if(ready)draw()}
+function redraw(){if(ready){draw();measureDemo()}}
 async function selectClip(){
  const ticket=++request,who=val('person'),neutral=get('neutral');
  neutral.disabled=who!=='S9';
@@ -34,7 +34,7 @@ async function selectClip(){
  get('note').textContent=who==='S9'?'S9 的预测体型偏宽。改用中性体型后，该段关节误差从 56.03 升至 71.44 mm。勾选“中性体型”可比较同一姿态。':'S11 段从第 331 帧开始，100 帧平均关节误差为 72.06 mm。可切回 S9 比较体型。';
  const name=neutral.checked?'neutral':who;
  verts=loaded.get(name)||unpack(study.previews[name],Int16Array);
- ready=true;draw();
+ ready=true;redraw();
  get('loading').hidden=loaded.has(name);
  get('loading').textContent='加载完整网格中，目前可旋转并查看关节';
  try {
@@ -103,16 +103,53 @@ overlay.onkeydown=e=>{
  const d={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.15],ArrowDown:[0,.15]}[e.key];
  if(d){e.preventDefault();rotate(...d)}
 };
-const labels={F0:'单目 E4',F1:'双目 H2 × 0.5',F2:'B23 + D1',F3:'几何与时序联合'};
+// All display coordinates have the same origin removed from estimate and reference.
+function measureDemo() {
+ const mid=Math.max(1,Math.min(clip.j.length-2,current));
+ const joint=Number(val('point'));
+ const labels=['左髋','右髋','左膝','右膝','左踝','右踝','颈','左肩','右肩','左肘','右肘','左腕','右腕'];
+ const error=[mid-1,mid,mid+1].map(i=>clip.j[i][joint].map((x,k)=>1000*(x-clip.gt[i][joint][k])));
+ const z=error.map(e=>Math.abs(e[2]));
+ const a=error[0].map((x,k)=>error[2][k]-2*error[1][k]+x);
+ const num=x=>x.toFixed(2);
+ get('sampleName').textContent=val('person')+' · '+labels[joint]+' · 中心帧 '+(clip.start+mid);
+ get('sampleRows').innerHTML=error.map((e,i)=>'<tr class="'+(i===1?'chosen':'')+'"><td>'+(clip.start+mid+i-1)+'</td>'+e.map(x=>'<td>'+num(x)+'</td>').join('')+'</tr>').join('');
+ get('depthCalc').textContent='('+z.map(num).join(' + ')+') ÷ 3 = '+num((z[0]+z[1]+z[2])/3)+' mm';
+ get('accelCalc').textContent='‖('+a.map(num).join(', ')+')‖ = '+num(Math.hypot(...a))+' mm/帧²';
+ get('prev').disabled=mid===1;
+ get('next').disabled=mid===clip.j.length-2;
+}
+function jump(relative){
+ film.pause();stop();
+ const limit=i=>Math.min(clip.j.length-2,Math.max(1,i));
+ current=limit(limit(current)+relative);
+ seek();redraw();
+}
+get('prev').onclick=()=>jump(-1);
+get('next').onclick=()=>jump(1);
+get('point').onchange=measureDemo;
+get('example').onclick=()=>{
+ film.pause();stop();get('person').value='S9';get('neutral').checked=false;
+ get('point').value='11';current=1;selectClip();seek();
+};
+const labels={F0:'单目基线（F0）',F1:'对照 · 单帧双目（F1）',F2:'对照 · 双目时序（F2）',F3:'最终双目方案（F3）'};
 function table(id,cols,fields,rows){
- get(id).innerHTML='<thead><tr><th>模型</th>'+cols.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r.model==='F3'?'chosen':'')+'"><td>'+r.model+'　'+labels[r.model]+'</td>'+fields.map(k=>'<td>'+Number(r[k]).toFixed(2)+'</td>').join('')+'</tr>').join('')+'</tbody>';
+ const visible=rows.filter(r=>get('ablations').checked||r.model==='F0'||r.model==='F3');
+ get(id).innerHTML='<thead><tr><th>方案</th>'+cols.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+visible.map(r=>'<tr class="'+(r.model==='F3'?'chosen':'')+'"><td>'+labels[r.model]+'</td>'+fields.map(k=>'<td>'+Number(r[k]).toFixed(2)+'</td>').join('')+'</tr>').join('')+'</tbody>';
 }
 function update(){
  const seed=val('seed'),rows=(seed==='all'?study.scores:study.seeds).filter(r=>r.split===val('split')&&(seed==='all'||r.seed===seed));
- table('metrics',['绝对','相对','PA','深度','双髋','加速度','四肢相对'],['absolute','relative','pa','depth','root','accel','limbs'],rows);
+ table('metrics',['绝对 MPJPE','相对 MPJPE','PA-MPJPE','深度 MAE','双髋中心','加速度误差'],['absolute','relative','pa','depth','root','accel'],rows);
  table('limbs',['膝','踝','肘','腕','八关节平均'],['knee','ankle','elbow','wrist','limbs'],rows);
+ table('speed',['关节 FPS','视频 FPS','均值 ms','P95 ms','含网格 ms'],['fps','video_fps','mean_ms','p95_ms','mesh_ms'],study.runs);
  const diff=k=>{const d=rows.find(x=>x.model==='F3')[k]-rows.find(x=>x.model==='F0')[k];return (d<0?'下降':'增加')+Math.abs(d).toFixed(2)};
- get('resultText').textContent='相较单目 F0，F3 绝对 MPJPE '+diff('absolute')+' mm，相对 MPJPE '+diff('relative')+' mm，加速度误差'+diff('accel')+' mm/帧²。';
+ get('resultText').textContent='最终双目方案相比单目基线，绝对 MPJPE '+diff('absolute')+' mm，深度 MAE '+diff('depth')+' mm，加速度误差'+diff('accel')+' mm/帧²。';
+ get('roles').hidden=!get('ablations').checked;
 }
-table('speed',['关节 FPS','视频 FPS','均值 ms','P95 ms','含网格 ms'],['fps','video_fps','mean_ms','p95_ms','mesh_ms'],study.runs);
-get('split').onchange=get('seed').onchange=update;update();selectClip();
+get('split').onchange=get('seed').onchange=get('ablations').onchange=update;update();selectClip();
+
+if (typeof window !== 'undefined') {
+ const openDiagram=()=>{if(window.location.hash==='#method') get('flow').open=true};
+ window.addEventListener('hashchange',openDiagram);
+ openDiagram();
+}

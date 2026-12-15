@@ -1,83 +1,196 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="572" viewBox="0 0 1200 572" role="img"><title>F0 至 F3 的输入、因果记忆与几何读出</title>
-<rect x="0" y="0" width="1200" height="572" rx="0" fill="#ffffff"/>
-<text x="36" y="46" font-size="28" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">从左目单帧到双目因果重建</text>
-<text x="1160" y="45" font-size="19" font-weight="400" text-anchor="end" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">同一主干   /   四个系统配置</text>
-<rect x="32" y="83" width="269" height="385" rx="13" fill="#edf4ff"/>
-<rect x="48" y="100" width="53" height="33" rx="7" fill="#2759b2"/>
-<text x="74" y="123" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" fill="#ffffff">F0</text>
-<text x="113" y="124" font-size="22" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#2759b2">单目基线</text>
-<rect x="44" y="155" width="245" height="78" rx="8" fill="#ffffff"/>
-<text x="166" y="186" font-size="20" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">左目鱼眼图像</text>
-<text x="166" y="214" font-size="16" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">872 × 872 → 256 × 256</text>
-<line x1="166" y1="237" x2="166" y2="253" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
-<line x1="160" y1="247" x2="166" y2="253" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
-<line x1="172" y1="247" x2="166" y2="253" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
-<rect x="44" y="258" width="245" height="78" rx="8" fill="#ffffff"/>
-<text x="166" y="289" font-size="20" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">E4 身体回归</text>
-<text x="166" y="317" font-size="16" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">冻结 ViT-H，适配回归头</text>
-<line x1="166" y1="340" x2="166" y2="356" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
-<line x1="160" y1="350" x2="166" y2="356" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
-<line x1="172" y1="350" x2="166" y2="356" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
-<rect x="44" y="361" width="245" height="78" rx="8" fill="#ffffff"/>
-<text x="166" y="392" font-size="20" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">单帧 SMPL-X</text>
-<text x="166" y="420" font-size="16" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">预测姿态、体型和平移</text>
-<rect x="321" y="83" width="269" height="385" rx="13" fill="#edf4ff"/>
-<rect x="337" y="100" width="53" height="33" rx="7" fill="#2759b2"/>
-<text x="363" y="123" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" fill="#ffffff">F1</text>
-<text x="402" y="124" font-size="22" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#2759b2">双目定位</text>
-<rect x="333" y="155" width="245" height="78" rx="8" fill="#ffffff"/>
-<text x="455" y="186" font-size="20" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">同步左右图</text>
-<text x="455" y="214" font-size="16" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">共用同一视觉编码器</text>
-<line x1="455" y1="237" x2="455" y2="253" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
-<line x1="449" y1="247" x2="455" y2="253" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
-<line x1="461" y1="247" x2="455" y2="253" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
-<rect x="333" y="258" width="245" height="78" rx="8" fill="#ffffff"/>
-<text x="455" y="289" font-size="20" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">双目注意力 H2</text>
-<text x="455" y="317" font-size="16" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">估计双髋中点的三维残差</text>
-<line x1="455" y1="340" x2="455" y2="356" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
-<line x1="449" y1="350" x2="455" y2="356" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
-<line x1="461" y1="350" x2="455" y2="356" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
-<rect x="333" y="361" width="245" height="78" rx="8" fill="#ffffff"/>
-<text x="455" y="392" font-size="20" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">整体平移</text>
-<text x="455" y="420" font-size="16" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">应用 0.5 倍残差</text>
-<rect x="610" y="83" width="269" height="385" rx="13" fill="#f1f5f8"/>
-<rect x="626" y="100" width="53" height="33" rx="7" fill="#122942"/>
-<text x="652" y="123" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" fill="#ffffff">F2</text>
-<text x="691" y="124" font-size="22" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">时序姿态</text>
-<rect x="622" y="155" width="245" height="78" rx="8" fill="#ffffff"/>
-<text x="744" y="186" font-size="20" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">双目单帧观测</text>
-<text x="744" y="214" font-size="16" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">当前帧与最多 7 帧历史</text>
-<line x1="744" y1="237" x2="744" y2="253" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
-<line x1="738" y1="247" x2="744" y2="253" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
-<line x1="750" y1="247" x2="744" y2="253" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
-<rect x="622" y="258" width="245" height="78" rx="8" fill="#ffffff"/>
-<text x="744" y="289" font-size="20" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">B23 姿态记忆</text>
-<text x="744" y="317" font-size="16" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">按可靠性读写历史特征</text>
-<line x1="744" y1="340" x2="744" y2="356" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
-<line x1="738" y1="350" x2="744" y2="356" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
-<line x1="750" y1="350" x2="744" y2="356" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
-<rect x="622" y="361" width="245" height="78" rx="8" fill="#ffffff"/>
-<text x="744" y="392" font-size="20" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">D1 位置校正</text>
-<text x="744" y="420" font-size="16" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">平滑并外推双髋中心</text>
-<rect x="899" y="83" width="269" height="385" rx="13" fill="#e6f6ef"/>
-<rect x="915" y="100" width="53" height="33" rx="7" fill="#00755b"/>
-<text x="941" y="123" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" fill="#ffffff">F3</text>
-<text x="980" y="124" font-size="22" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#00755b">几何与时序</text>
-<rect x="911" y="155" width="245" height="78" rx="8" fill="#ffffff"/>
-<text x="1033" y="186" font-size="20" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">右目投影引导</text>
-<text x="1033" y="214" font-size="16" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">按标定关联空间图块</text>
-<line x1="1033" y1="237" x2="1033" y2="253" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
-<line x1="1027" y1="247" x2="1033" y2="253" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
-<line x1="1039" y1="247" x2="1033" y2="253" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
-<rect x="911" y="258" width="245" height="78" rx="8" fill="#ffffff"/>
-<text x="1033" y="289" font-size="20" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">联合训练</text>
-<text x="1033" y="317" font-size="16" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">几何特征与时序双向交互</text>
-<line x1="1033" y1="340" x2="1033" y2="356" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
-<line x1="1027" y1="350" x2="1033" y2="356" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
-<line x1="1039" y1="350" x2="1033" y2="356" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
-<rect x="911" y="361" width="245" height="78" rx="8" fill="#ffffff"/>
-<text x="1033" y="392" font-size="20" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">统一解码</text>
-<text x="1033" y="420" font-size="16" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">合成旋转并对齐双髋</text>
-<rect x="32" y="490" width="1136" height="55" rx="8" fill="#122942"/>
-<text x="600" y="525" font-size="21" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#ffffff">输出    /    左相机坐标下的 13 个三维关节、身体旋转、体型、平移和可选网格</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1572" viewBox="0 0 1200 1572" role="img"><title>最终双目方案 F3 如何从当前左右图和最多 7 帧历史生成一个人体</title>
+<rect x="0" y="0" width="1200" height="1572" rx="0" fill="#ffffff"/>
+<text x="34" y="51" font-size="32" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">Stereo EgoSMPLX   /   最终双目方案 F3</text>
+<circle cx="742" cy="41" r="7" fill="#2759b2"/>
+<text x="758" y="48" font-size="19" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#2759b2">固定权重</text>
+<circle cx="881" cy="41" r="7" fill="#00755b"/>
+<text x="897" y="48" font-size="19" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#00755b">联合训练</text>
+<circle cx="1020" cy="41" r="7" fill="#4d6378"/>
+<text x="1036" y="48" font-size="19" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">数据与运算</text>
+<line x1="34" y1="76" x2="1166" y2="76" stroke="#d3dfe7" stroke-width="2" stroke-linecap="round"/>
+<rect x="34" y="101" width="542" height="90" rx="12" fill="#f1f5f8"/>
+<circle cx="80" cy="146" r="27" fill="#122942"/>
+<circle cx="80" cy="146" r="20" fill="#426683"/>
+<circle cx="80" cy="146" r="12" fill="#1d344d"/>
+<circle cx="74" cy="140" r="5" fill="#b9dbe4"/>
+<text x="126" y="137" font-size="24" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">当前帧 · 左目 RGB</text>
+<text x="126" y="169" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">872 × 872 鱼眼图像，缩放至 256 × 256</text>
+<line x1="305" y1="192" x2="305" y2="225" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="298" y1="217" x2="305" y2="225" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="312" y1="217" x2="305" y2="225" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<rect x="624" y="101" width="542" height="90" rx="12" fill="#f1f5f8"/>
+<circle cx="670" cy="146" r="27" fill="#122942"/>
+<circle cx="670" cy="146" r="20" fill="#426683"/>
+<circle cx="670" cy="146" r="12" fill="#1d344d"/>
+<circle cx="664" cy="140" r="5" fill="#b9dbe4"/>
+<text x="716" y="137" font-size="24" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">当前帧 · 右目 RGB</text>
+<text x="716" y="169" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">872 × 872 鱼眼图像，缩放至 256 × 256</text>
+<line x1="895" y1="192" x2="895" y2="225" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="888" y1="217" x2="895" y2="225" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="902" y1="217" x2="895" y2="225" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<rect x="34" y="229" width="1132" height="114" rx="12" fill="#edf4ff"/>
+<rect x="35" y="242" width="5" height="88" rx="2" fill="#2759b2"/>
+<text x="56" y="265" font-size="23" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#2759b2">①  共用同一套 ViT-H/16 权重，左右眼分别编码</text>
+<text x="56" y="299" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">按各自的鱼眼内参构建采样网格。每眼取 16 × 12 个图块，每个图块含 16 × 16 个采样点。</text>
+<text x="56" y="328" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">每眼输出 192 个图块特征和 31 个任务特征，每个特征 1,280 维。两眼在此处仍分开。</text>
+<line x1="200" y1="344" x2="200" y2="381" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="193" y1="373" x2="200" y2="381" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="207" y1="373" x2="200" y2="381" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="600" y1="344" x2="600" y2="381" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="593" y1="373" x2="600" y2="381" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="607" y1="373" x2="600" y2="381" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="1000" y1="344" x2="1000" y2="381" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="993" y1="373" x2="1000" y2="381" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="1007" y1="373" x2="1000" y2="381" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<rect x="34" y="385" width="332" height="148" rx="12" fill="#edf4ff"/>
+<rect x="35" y="398" width="5" height="122" rx="2" fill="#2759b2"/>
+<text x="56" y="421" font-size="23" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#2759b2">②  左目身体回归 · E4</text>
+<text x="56" y="455" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">只读左眼，得到初始旋转、</text>
+<text x="56" y="484" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">10 维体型和三维平移。</text>
+<text x="56" y="513" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">单目基线 F0 在这里输出。</text>
+<rect x="434" y="385" width="334" height="148" rx="12" fill="#edf4ff"/>
+<rect x="435" y="398" width="5" height="122" rx="2" fill="#2759b2"/>
+<text x="456" y="421" font-size="23" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#2759b2">③  双目位置校正 · H2</text>
+<text x="456" y="455" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">左图查询右图，结合初始双髋。</text>
+<text x="456" y="484" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">把预测位移的一半加到全身，</text>
+<text x="456" y="513" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">保留姿态和体型。</text>
+<rect x="834" y="385" width="332" height="148" rx="12" fill="#edf4ff"/>
+<rect x="835" y="398" width="5" height="122" rx="2" fill="#2759b2"/>
+<text x="856" y="421" font-size="23" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#2759b2">双目视觉特征</text>
+<text x="856" y="455" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">每眼提取 25 组身体特征，</text>
+<text x="856" y="484" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">记录质量。图块降至 128 维，</text>
+<text x="856" y="513" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">供几何分支查询。</text>
+<line x1="368" y1="459" x2="430" y2="459" stroke="#2759b2" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="422" y1="452" x2="430" y2="459" stroke="#2759b2" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="422" y1="466" x2="430" y2="459" stroke="#2759b2" stroke-width="2.6" stroke-linecap="round"/>
+<text x="400" y="445" font-size="17" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#2759b2">双髋</text>
+<line x1="200" y1="534" x2="200" y2="571" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="193" y1="563" x2="200" y2="571" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="207" y1="563" x2="200" y2="571" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="600" y1="534" x2="600" y2="571" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="593" y1="563" x2="600" y2="571" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="607" y1="563" x2="600" y2="571" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="1000" y1="534" x2="1000" y2="571" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="993" y1="563" x2="1000" y2="571" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="1007" y1="563" x2="1000" y2="571" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<rect x="34" y="575" width="1132" height="181" rx="12" fill="#f1f5f8"/>
+<text x="57" y="613" font-size="24" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">④  整理当前观测，读取最近 8 帧</text>
+<text x="1144" y="612" font-size="19" font-weight="400" text-anchor="end" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">首帧直接输出，切段或漏帧清空历史</text>
+<rect x="59" y="633" width="118" height="43" rx="6" fill="#122942"/>
+<text x="118" y="662" font-size="20" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#ffffff">t − 7</text>
+<rect x="196" y="633" width="118" height="43" rx="6" fill="#122942"/>
+<text x="255" y="662" font-size="20" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#ffffff">t − 6</text>
+<rect x="333" y="633" width="118" height="43" rx="6" fill="#122942"/>
+<text x="392" y="662" font-size="20" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#ffffff">t − 5</text>
+<rect x="470" y="633" width="118" height="43" rx="6" fill="#122942"/>
+<text x="529" y="662" font-size="20" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#ffffff">t − 4</text>
+<rect x="607" y="633" width="118" height="43" rx="6" fill="#122942"/>
+<text x="666" y="662" font-size="20" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#ffffff">t − 3</text>
+<rect x="744" y="633" width="118" height="43" rx="6" fill="#122942"/>
+<text x="803" y="662" font-size="20" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#ffffff">t − 2</text>
+<rect x="881" y="633" width="118" height="43" rx="6" fill="#122942"/>
+<text x="940" y="662" font-size="20" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#ffffff">t − 1</text>
+<rect x="1018" y="633" width="118" height="43" rx="6" fill="#00755b"/>
+<text x="1077" y="662" font-size="20" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#ffffff">当前 t</text>
+<text x="58" y="710" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">缓存单帧双髋、初始姿态、双目身体特征和质量分数。历史不足 7 帧时只读取已有观测。</text>
+<text x="58" y="738" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">当前图块单独送往几何分支。只缓存原始单帧观测，最终预测不写回历史。</text>
+<line x1="200" y1="757" x2="200" y2="816" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="193" y1="808" x2="200" y2="816" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="207" y1="808" x2="200" y2="816" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<rect x="73" y="774" width="254" height="26" rx="0" fill="#ffffff"/>
+<text x="200" y="794" font-size="18" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">当前关节、图块和外参</text>
+<line x1="618" y1="757" x2="618" y2="816" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="611" y1="808" x2="618" y2="816" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="625" y1="808" x2="618" y2="816" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<rect x="491" y="774" width="254" height="26" rx="0" fill="#ffffff"/>
+<text x="618" y="794" font-size="18" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">当前与历史的视觉差异</text>
+<line x1="1010" y1="757" x2="1010" y2="816" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="1003" y1="808" x2="1010" y2="816" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="1017" y1="808" x2="1010" y2="816" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<rect x="883" y="774" width="254" height="26" rx="0" fill="#ffffff"/>
+<text x="1010" y="794" font-size="18" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">双髋轨迹与视觉质量</text>
+<rect x="34" y="820" width="332" height="213" rx="12" fill="#e6f6ef"/>
+<rect x="35" y="833" width="5" height="187" rx="2" fill="#00755b"/>
+<text x="56" y="856" font-size="23" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#00755b">⑤  双目几何注意力</text>
+<text x="56" y="890" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">双膝、双踝、双肘、双腕</text>
+<text x="56" y="919" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">分别构造查询，共 8 个。</text>
+<text x="56" y="948" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">将三维关节变换到右相机，</text>
+<text x="56" y="977" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">用方向偏置引导四头注意力。</text>
+<text x="56" y="1006" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">输出 8 组 64 维几何特征。</text>
+<rect x="461" y="820" width="326" height="213" rx="12" fill="#e6f6ef"/>
+<rect x="462" y="833" width="5" height="187" rx="2" fill="#00755b"/>
+<text x="483" y="856" font-size="23" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#00755b">⑥  时序姿态记忆 · B23</text>
+<text x="483" y="890" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">按时间与视觉质量读写。</text>
+<text x="483" y="919" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">几何特征为两眼各 25 组</text>
+<text x="483" y="948" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">身体特征调节历史权重。</text>
+<text x="483" y="977" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">将加权特征差映射为</text>
+<text x="483" y="1006" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">22 组六维姿态增量。</text>
+<rect x="846" y="820" width="320" height="213" rx="12" fill="#edf4ff"/>
+<rect x="847" y="833" width="5" height="187" rx="2" fill="#2759b2"/>
+<text x="868" y="856" font-size="23" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#2759b2">双髋位置记忆 · D1</text>
+<text x="868" y="890" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">按可靠性加权历史双髋。</text>
+<text x="868" y="919" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">局部线性拟合估计运动趋势，</text>
+<text x="868" y="948" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">沿三个坐标轴调整位移。</text>
+<text x="868" y="977" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">与姿态分支并行计算，</text>
+<text x="868" y="1006" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">仅改变整体位置。</text>
+<line x1="369" y1="927" x2="457" y2="927" stroke="#00755b" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="449" y1="920" x2="457" y2="927" stroke="#00755b" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="449" y1="934" x2="457" y2="927" stroke="#00755b" stroke-width="2.6" stroke-linecap="round"/>
+<text x="413" y="910" font-size="18" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#00755b">调权</text>
+<line x1="200" y1="1034" x2="200" y2="1092" stroke="#00755b" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="193" y1="1084" x2="200" y2="1092" stroke="#00755b" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="207" y1="1084" x2="200" y2="1092" stroke="#00755b" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="618" y1="1034" x2="618" y2="1092" stroke="#00755b" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="611" y1="1084" x2="618" y2="1092" stroke="#00755b" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="625" y1="1084" x2="618" y2="1092" stroke="#00755b" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="1006" y1="1034" x2="1006" y2="1092" stroke="#2759b2" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="999" y1="1084" x2="1006" y2="1092" stroke="#2759b2" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="1013" y1="1084" x2="1006" y2="1092" stroke="#2759b2" stroke-width="2.6" stroke-linecap="round"/>
+<rect x="113" y="1050" width="174" height="26" rx="0" fill="#ffffff"/>
+<text x="200" y="1069" font-size="18" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#00755b">当前几何特征</text>
+<rect x="531" y="1050" width="174" height="26" rx="0" fill="#ffffff"/>
+<text x="618" y="1069" font-size="18" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#00755b">时序姿态增量</text>
+<rect x="919" y="1050" width="174" height="26" rx="0" fill="#ffffff"/>
+<text x="1006" y="1069" font-size="18" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#2759b2">中心位移</text>
+<rect x="34" y="1096" width="753" height="151" rx="12" fill="#e6f6ef"/>
+<rect x="35" y="1109" width="5" height="125" rx="2" fill="#00755b"/>
+<text x="56" y="1132" font-size="23" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#00755b">⑦  用时序增量修正几何分支的旋转预测</text>
+<text x="56" y="1166" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">初始六维姿态加上时序增量，转换成 22 个旋转矩阵。</text>
+<text x="56" y="1195" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">同时用时序增量和几何特征估计 8 个局部旋转残差，</text>
+<text x="56" y="1224" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">在父骨坐标系下合成，分别驱动膝、踝、肘和腕。</text>
+<rect x="846" y="1096" width="320" height="151" rx="12" fill="#f1f5f8"/>
+<rect x="847" y="1109" width="5" height="125" rx="2" fill="#122942"/>
+<text x="868" y="1132" font-size="23" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">目标双髋中心</text>
+<text x="868" y="1166" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">当前单帧的双髋中点</text>
+<text x="868" y="1195" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">加上位置记忆给出的位移。</text>
+<text x="868" y="1224" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">体型沿用左目身体回归结果。</text>
+<line x1="410" y1="1249" x2="410" y2="1286" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="403" y1="1278" x2="410" y2="1286" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="417" y1="1278" x2="410" y2="1286" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="1006" y1="1249" x2="1006" y2="1286" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="999" y1="1278" x2="1006" y2="1286" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="1013" y1="1278" x2="1006" y2="1286" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<rect x="34" y="1290" width="1132" height="114" rx="12" fill="#f1f5f8"/>
+<rect x="35" y="1303" width="5" height="88" rx="2" fill="#122942"/>
+<text x="56" y="1326" font-size="23" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">⑧  统一解码 SMPL-X 并对齐双髋</text>
+<text x="56" y="1360" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">用合成旋转与当前体型执行正向运动学，再让全身平移到目标双髋中心。</text>
+<text x="56" y="1389" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">每个时刻只输出一套结果，所有三维位置都在左相机坐标系下。</text>
+<line x1="200" y1="1405" x2="200" y2="1438" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="193" y1="1430" x2="200" y2="1438" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="207" y1="1430" x2="200" y2="1438" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="600" y1="1405" x2="600" y2="1438" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="593" y1="1430" x2="600" y2="1438" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="607" y1="1430" x2="600" y2="1438" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="1000" y1="1405" x2="1000" y2="1438" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="993" y1="1430" x2="1000" y2="1438" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="1007" y1="1430" x2="1000" y2="1438" stroke="#4d6378" stroke-width="2.6" stroke-linecap="round"/>
+<rect x="34" y="1442" width="362" height="97" rx="10" fill="#122942"/>
+<text x="215" y="1480" font-size="22" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#ffffff">三维关节</text>
+<text x="215" y="1513" font-size="19" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#cce6ee">13 个身体关节，单位为米</text>
+<rect x="419" y="1442" width="362" height="97" rx="10" fill="#122942"/>
+<text x="600" y="1480" font-size="22" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#ffffff">身体参数</text>
+<text x="600" y="1513" font-size="19" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#cce6ee">根朝向、姿态、体型和平移</text>
+<rect x="804" y="1442" width="362" height="97" rx="10" fill="#122942"/>
+<text x="985" y="1480" font-size="22" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#ffffff">可选人体网格</text>
+<text x="985" y="1513" font-size="19" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#cce6ee">10,475 个顶点，手脸中性</text>
 </svg>

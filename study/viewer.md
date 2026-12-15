@@ -2,9 +2,11 @@
 
 [在线查看器](https://lixiaoxuan2001.github.io/stereo-egosmplx-study/) · [单独播放 MP4](https://lixiaoxuan2001.github.io/stereo-egosmplx-study/assets/motion.mp4) · [S9 参数](https://lixiaoxuan2001.github.io/stereo-egosmplx-study/motion/S9.npz) · [S11 参数](https://lixiaoxuan2001.github.io/stereo-egosmplx-study/motion/S11.npz)
 
-两段视频均来自 UnrealEgo-RW 复验集，各取最先选定的 100 帧，先 S9 后 S11。每段独立重置历史，演示按 25 fps 播放。预测来自 F3 种子 17，单段误差不代表全部测试集。
+两段视频均来自 UnrealEgo-RW 复验集，各取最先选定的 100 帧，先 S9 后 S11。每段独立重置历史，演示按 25 fps 播放。预测来自最终双目方案 Stereo EgoSMPLX（F3），种子 17，单段误差不代表全部测试集。
 
 ## 三维视图
+
+网页默认只比较单目基线和最终双目方案。勾选“显示两组消融对照”可展开单帧双目和双目时序。点击“查看左腕算例”可定位到 S9 第 160 帧。[逐项计算方法](metrics.md)
 
 - 拖动人体旋转，使用滑块定位帧，或让视频与三维人体同步播放。选中三维视图后可用方向键旋转、空格播放或暂停。
 - 画面内青色为标注，橙色为预测。模型显示以当前预测的双髋中点为原点，参考关节平移同样的量。误差用原始相机坐标计算。

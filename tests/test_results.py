@@ -9,6 +9,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import recompute as check
+from explain_metrics import clips, errors_mm
 
 
 class TestRelease(unittest.TestCase):
@@ -69,6 +70,45 @@ class TestRelease(unittest.TestCase):
                 np.testing.assert_allclose(
                     p - p[:, :2].mean(1, keepdims=True), clip["j"], atol=0.000006
                 )
+
+    def test_metric_definitions(self):
+        # Two clips with opposite constant bias must never be concatenated for scoring.
+        ref = np.zeros((3, 1, 3))
+        for z, expected in [
+            ([10, 10, 10], 0),
+            ([-10, -10, -10], 0),
+            ([10, -10, 10], 40),
+        ]:
+            x = ref.copy()
+            x[:, 0, 2] = np.asarray(z) / 1000
+            depth, acc = errors_mm(x, ref)
+            self.assertAlmostEqual(depth.mean(), 10.0)
+            self.assertEqual(acc.shape, (1, 1))
+            self.assertAlmostEqual(acc.item(), expected)
+        # Even with exactly zero Z error, a planar error contributes to acceleration.
+        x = ref.copy()
+        x[-1, 0] = [0.003, 0.004, 0]
+        d, a = errors_mm(x, ref)
+        self.assertEqual(d.sum(), 0)
+        self.assertAlmostEqual(a.item(), 5)
+        with self.assertRaises(ValueError):
+            errors_mm(x[:2], ref[:2])
+
+    def test_worked_example(self):
+        for key, data in clips().items():
+            z, acc = errors_mm(data["j"], data["gt"])
+            self.assertEqual((z.size, acc.size), (1300, 1274))
+            if key == "S9":
+                self.assertEqual(round(float(z[:3, 11].mean()), 2), 31.89)
+                self.assertEqual(round(float(acc[0, 11]), 2), 49.15)
+            expected = {"S9": (27.62, 26.07), "S11": (52.03, 17.97)}[key]
+            self.assertEqual(
+                tuple(round(float(x.mean()), 2) for x in (z, acc)), expected
+            )
+        self.assertEqual(
+            (ROOT / "figures/pipeline.png").read_bytes(),
+            (ROOT / "docs/assets/pipeline.png").read_bytes(),
+        )
 
     def test_links_and_hashes(self):
         for base in (ROOT, ROOT / "study", ROOT / "implementation"):

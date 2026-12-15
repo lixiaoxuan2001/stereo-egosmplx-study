@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img"><title>主测单目基线与完整双目系统，960 帧</title>
 <rect x="0" y="0" width="1200" height="420" rx="0" fill="#ffffff"/>
-<text x="38" y="49" font-size="29" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">单目基线与双目重建</text>
+<text x="38" y="49" font-size="29" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">单目基线与最终双目方案</text>
 <text x="1160" y="47" font-size="20" font-weight="400" text-anchor="end" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">UnrealEgo-RW   /   960 帧   /   3 个种子</text>
 <line x1="38" y1="70" x2="1160" y2="70" stroke="#d3dfe7" stroke-width="2" stroke-linecap="round"/>
 <text x="40" y="114" font-size="23" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">绝对 MPJPE</text>
 <text x="382" y="114" font-size="18" font-weight="400" text-anchor="end" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">mm</text>
 <text x="40" y="167" font-size="31" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#00755b">降低 2.68%</text>
-<text x="40" y="229" font-size="20" font-weight="700" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#2759b2">F0</text>
+<text x="40" y="229" font-size="19" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#2759b2">单目</text>
 <rect x="87" y="211" width="214" height="23" rx="4" fill="#f1f5f8"/>
 <rect x="87" y="211" width="194.30359539838327" height="23" rx="4" fill="#2759b2"/>
 <text x="382" y="231" font-size="22" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#1a3248">59.02</text>
-<text x="40" y="298" font-size="20" font-weight="700" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#00755b">F3</text>
+<text x="40" y="298" font-size="19" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#00755b">双目</text>
 <rect x="87" y="280" width="214" height="23" rx="4" fill="#f1f5f8"/>
 <rect x="87" y="280" width="189.09009606919972" height="23" rx="4" fill="#00755b"/>
 <text x="382" y="300" font-size="22" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#1a3248">57.43</text>
@@ -19,11 +19,11 @@
 <text x="425" y="114" font-size="23" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">相对 MPJPE</text>
 <text x="767" y="114" font-size="18" font-weight="400" text-anchor="end" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">mm</text>
 <text x="425" y="167" font-size="31" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#00755b">降低 2.13%</text>
-<text x="425" y="229" font-size="20" font-weight="700" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#2759b2">F0</text>
+<text x="425" y="229" font-size="19" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#2759b2">单目</text>
 <rect x="472" y="211" width="214" height="23" rx="4" fill="#f1f5f8"/>
 <rect x="472" y="211" width="188.16830343655116" height="23" rx="4" fill="#2759b2"/>
 <text x="767" y="231" font-size="22" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#1a3248">52.76</text>
-<text x="425" y="298" font-size="20" font-weight="700" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#00755b">F3</text>
+<text x="425" y="298" font-size="19" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#00755b">双目</text>
 <rect x="472" y="280" width="214" height="23" rx="4" fill="#f1f5f8"/>
 <rect x="472" y="280" width="184.16185733974524" height="23" rx="4" fill="#00755b"/>
 <text x="767" y="300" font-size="22" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#1a3248">51.63</text>
@@ -32,11 +32,11 @@
 <text x="810" y="114" font-size="23" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">加速度误差</text>
 <text x="1152" y="114" font-size="18" font-weight="400" text-anchor="end" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">mm/帧²</text>
 <text x="810" y="167" font-size="31" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#00755b">降低 21.14%</text>
-<text x="810" y="229" font-size="20" font-weight="700" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#2759b2">F0</text>
+<text x="810" y="229" font-size="19" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#2759b2">单目</text>
 <rect x="857" y="211" width="214" height="23" rx="4" fill="#f1f5f8"/>
 <rect x="857" y="211" width="190.9504291520041" height="23" rx="4" fill="#2759b2"/>
 <text x="1152" y="231" font-size="22" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#1a3248">23.20</text>
-<text x="810" y="298" font-size="20" font-weight="700" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#00755b">F3</text>
+<text x="810" y="298" font-size="19" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#00755b">双目</text>
 <rect x="857" y="280" width="214" height="23" rx="4" fill="#f1f5f8"/>
 <rect x="857" y="280" width="150.58276758052048" height="23" rx="4" fill="#00755b"/>
 <text x="1152" y="300" font-size="22" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#1a3248">18.30</text>

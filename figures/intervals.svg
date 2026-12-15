@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="443" viewBox="0 0 1200 443" role="img"><title>配对绝对关节误差变化与 95% 区间</title>
 <rect x="0" y="0" width="1200" height="443" rx="0" fill="#ffffff"/>
-<text x="38" y="45" font-size="27" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">各步对绝对 MPJPE 的影响</text>
-<text x="1162" y="44" font-size="19" font-weight="400" text-anchor="end" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">前者减后者，负值表示误差下降  /  mm</text>
+<text x="38" y="45" font-size="27" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">逐项加入模块后的绝对 MPJPE 变化</text>
+<text x="1162" y="44" font-size="19" font-weight="400" text-anchor="end" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">前三行与上一步相比，负值为改善  /  mm</text>
 <line x1="38" y1="67" x2="1160" y2="67" stroke="#d3dfe7" stroke-width="2" stroke-linecap="round"/>
 <text x="173" y="108" font-size="21" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#2759b2">主测 · 960 帧</text>
 <line x1="227.60000000000002" y1="129" x2="227.60000000000002" y2="364" stroke="#d3dfe7" stroke-width="1.7" stroke-linecap="round"/>
@@ -10,19 +10,19 @@
 <text x="305.6" y="394" font-size="18" font-weight="400" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">-1</text>
 <line x1="383.6" y1="129" x2="383.6" y2="364" stroke="#4d6378" stroke-width="1.7" stroke-linecap="round"/>
 <text x="383.6" y="394" font-size="18" font-weight="400" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">0</text>
-<text x="40" y="164" font-size="21" font-weight="700" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#122942">F1 − F0</text>
+<text x="32" y="164" font-size="20" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">双目平移</text>
 <line x1="284.57275816322567" y1="158" x2="363.14956996942885" y2="158" stroke="#2759b2" stroke-width="4" stroke-linecap="round"/>
 <circle cx="317.71566001403505" cy="158" r="7" fill="#2759b2"/>
 <text x="438" y="164" font-size="19" font-weight="400" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#1a3248">-0.84   [-1.27, -0.26]</text>
-<text x="40" y="223" font-size="21" font-weight="700" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#122942">F2 − F1</text>
+<text x="32" y="223" font-size="20" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">引入时序</text>
 <line x1="319.1171488373739" y1="217" x2="393.8077727651423" y2="217" stroke="#2759b2" stroke-width="4" stroke-linecap="round"/>
 <circle cx="353.7972732248886" cy="217" r="7" fill="#2759b2"/>
 <text x="438" y="223" font-size="19" font-weight="400" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#1a3248">-0.38   [-0.83, +0.13]</text>
-<text x="40" y="282" font-size="21" font-weight="700" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#122942">F3 − F2</text>
+<text x="32" y="282" font-size="20" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">几何融合</text>
 <line x1="342.7088132836195" y1="276" x2="374.6667578362368" y2="276" stroke="#2759b2" stroke-width="4" stroke-linecap="round"/>
 <circle cx="355.7709845229431" cy="276" r="7" fill="#2759b2"/>
 <text x="438" y="282" font-size="19" font-weight="400" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#1a3248">-0.36   [-0.52, -0.11]</text>
-<text x="40" y="341" font-size="21" font-weight="700" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#122942">F3 − F0</text>
+<text x="32" y="341" font-size="20" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">最终 − 单目</text>
 <line x1="207.50015874382706" y1="335" x2="338.207818171227" y2="335" stroke="#2759b2" stroke-width="4" stroke-linecap="round"/>
 <circle cx="260.0839177618667" cy="335" r="7" fill="#2759b2"/>
 <text x="438" y="341" font-size="19" font-weight="400" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#1a3248">-1.58   [-2.26, -0.58]</text>
