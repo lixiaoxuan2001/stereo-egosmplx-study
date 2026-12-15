@@ -26,6 +26,8 @@ def export_shape(name, xyz, hip):
     payload = encode(q)
     (SITE / "data" / (name + ".js")).write_text(f'meshData("{name}","{payload}");\n')
 
+    return encode(q[0])
+
 
 def rows(name):
     with (ROOT / "results" / (name + ".csv")).open(encoding="utf8") as f:
@@ -33,6 +35,7 @@ def rows(name):
 
 
 def main(folder):
+    previews = {}
     clips = {}
     faces = None
     for name in ("S9", "S11"):
@@ -44,7 +47,7 @@ def main(folder):
             if faces is None:
                 faces = p["faces"]
             assert np.array_equal(faces, p["faces"]) and faces.max() < 10475
-            export_shape(name, p["vertices"], hip)
+            previews[name] = export_shape(name, p["vertices"], hip)
             clips[name] = dict(
                 start=int(p["frame"][0]),
                 j=(j - hip[:, None]).round(5).tolist(),
@@ -74,9 +77,10 @@ def main(folder):
             if name == "S9":
                 with np.load(src / "neutral.npz") as alt:
                     assert np.array_equal(alt["rotations"], p["rotations"])
-                    export_shape("neutral", alt["vertices"], hip)
+                    previews["neutral"] = export_shape("neutral", alt["vertices"], hip)
     data = dict(
         clips=clips,
+        previews=previews,
         faces=encode(faces.astype("<u2")),
         scores=rows("summary"),
         seeds=rows("seeds"),

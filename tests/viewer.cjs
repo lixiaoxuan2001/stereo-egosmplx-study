@@ -1,6 +1,6 @@
 // Runs the site's unmodified JS, including the depth-buffer rasterizer.
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict');
-const read=name=>fs.readFileSync(path.resolve(__dirname,'../docs',name),'utf8');
+const read=name=>fs.readFileSync(path.resolve(__dirname,'../docs',name.split('?')[0]),'utf8');
 const html=read('index.html'),els={};
 const paint={createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),putImageData(img){this.buffer=img.data},clearRect(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},fill(){},arc(){}};
 for(const [,k] of html.matchAll(/id="([^"]+)"/g))els[k]={value:'',style:{},getContext:()=>paint,setPointerCapture(){}};
@@ -11,6 +11,8 @@ const ctx=vm.createContext({atob,performance,requestAnimationFrame:()=>1,cancelA
 const run=js=>vm.runInContext(js,ctx);
 async function test(){
  for(const [,file,inline] of html.matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>/g))run(file?read(file):inline);
+ assert.equal(run('verts.length'),31425);
+ assert(paint.buffer.some(x=>x>0));
  await run('selectClip()');
  assert.match(els.label.textContent,/159/);
  const compare=()=>{

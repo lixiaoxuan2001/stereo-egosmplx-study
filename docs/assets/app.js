@@ -19,7 +19,7 @@ function ensure(name){
    document.body.appendChild(script);
   }));
  }
- return requested.get(name);
+ return requested.get(name).catch(e=>{requested.delete(name);throw e});
 }
 let request=0, ready=false, raf=0, fallback=false, offlineTime=0;
 const offset=()=>val('person')==='S9'?0:4;
@@ -32,18 +32,21 @@ async function selectClip(){
  clip=study.clips[who];
  get('npz').href='motion/'+who+'.npz';
  get('note').textContent=who==='S9'?'S9 的预测体型偏宽。改用中性体型后，该段关节误差从 56.03 升至 71.44 mm。勾选“中性体型”可比较同一姿态。':'S11 段从第 331 帧开始，100 帧平均关节误差为 72.06 mm。可切回 S9 比较体型。';
- ready=false;
- get('loading').hidden=false;get('loading').textContent='正在加载三维动作…';
- get('mesh').style.visibility='hidden';get('overlay').style.visibility='hidden';
+ const name=neutral.checked?'neutral':who;
+ verts=loaded.get(name)||unpack(study.previews[name],Int16Array);
+ ready=true;draw();
+ get('loading').hidden=loaded.has(name);
+ get('loading').textContent='加载完整网格中，目前可旋转并查看关节';
  try {
-   const values=await ensure(neutral.checked?'neutral':who);
+   const values=await ensure(name);
    if(ticket!==request)return;
-   verts=values;ready=true;
-   get('loading').hidden=true;get('mesh').style.visibility='visible';get('overlay').style.visibility='visible';
+   verts=values;
+   get('loading').hidden=true;
    draw();
+   if(name==='S9'&&!globalThis.navigator?.connection?.saveData)ensure('S11').catch(()=>{});
  }catch(e){
    if(ticket!==request)return;
-   get('loading').textContent='动作加载失败，请刷新页面或单独播放视频。';
+   get('loading').textContent='网格未加载完整，仍可回放关节。切换片段可重试。';
  }
 }
 function sync(t){
@@ -51,7 +54,7 @@ function sync(t){
  const who=f>=100?'S11':'S9',next=f%100;
  if(val('person')!==who){get('person').value=who;current=next;selectClip()}
  else if(next!==current){current=next;redraw()}
- if(t>2&&!requested.has('S11'))ensure('S11').catch(()=>{});
+
 }
 function seek(){
  const time=offset()+current/25;
@@ -68,6 +71,7 @@ function animate(t){
  sync(time);raf=requestAnimationFrame(animate);
 }
 function start(){
+ if(val('person')==='S9')ensure('S11').catch(()=>{});
  stop();running=true;get('play').textContent='暂停';
  offlineTime=performance.now()-1000*(offset()+current/25);
  raf=requestAnimationFrame(animate);

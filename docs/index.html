@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stereo EgoSMPLX · 下视双目人体重建</title>
 <meta name="description" content="在浏览器里旋转查看 UnrealEgo-RW 双目视频重建的 SMPL-X 人体，并对照单目、双目、时序和几何融合的结果。">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=2">
 </head>
 <body>
 <main>
@@ -49,8 +49,8 @@
 <p class="small">单张 A100 80 GB 上实测。关节 FPS 含图像预处理，视频 FPS 还含双路解码与参数回传。含网格耗时单独统计，均未计入磁盘写入或可视化渲染。</p></section>
 <footer><a href="https://github.com/lixiaoxuan2001/stereo-egosmplx-study/blob/main/study/baseline.md">基线由来</a><a href="https://github.com/lixiaoxuan2001/stereo-egosmplx-study/blob/main/study/protocol.md">实验协议</a><a href="https://github.com/lixiaoxuan2001/stereo-egosmplx-study/tree/main/results">结果与区间</a><a href="https://github.com/lixiaoxuan2001/stereo-egosmplx-study/tree/main/implementation">模型实现</a></footer>
 </main>
-<script src="data/study.js"></script>
+<script src="data/study.js?v=2"></script>
 <script>const get=k=>document.getElementById(k),val=k=>get(k).value;</script>
-<script src="assets/render.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/render.js?v=2"></script>
+<script src="assets/app.js?v=2"></script>
 </body></html>

@@ -44,14 +44,16 @@ function surface(view){
 function draw(){
  const a=Math.cos(yaw),b=Math.sin(yaw),d=Math.cos(tilt),e=Math.sin(tilt);
  const M=[a,b*d,b*e,-b,a*d,a*e,0,-e,d];
- surface(M);c.clearRect(0,0,900,730);
+ const visible=verts.length>=(current+1)*nV*3;
+ if(visible)surface(M);else sw.clearRect(0,0,900,730);
+ c.clearRect(0,0,900,730);
  function skeleton(points,color){
  const p=points.map(([x,y,z])=>[450+306*(a*x-b*y),365+306.6*(b*e*x+a*e*y+d*z)]);
  c.strokeStyle=color;c.fillStyle=color;c.lineWidth=3;
  for(const [i,j] of edges){c.beginPath();c.moveTo(...p[i]);c.lineTo(...p[j]);c.stroke()}
  for(const pt of p){c.beginPath();c.arc(...pt,5,0,Math.PI*2);c.fill()}
  }
- if(get('skeleton').checked){skeleton(clip.gt[current],'#37efc2');skeleton(clip.j[current],'#ffa24d')}
+ if(!visible||get('skeleton').checked){skeleton(clip.gt[current],'#37efc2');skeleton(clip.j[current],'#ffa24d')}
 
  get('frame').value=current;
  get('label').textContent=val('person')+'   /   '+(clip.start+current)+'   /   '+(get('neutral').checked?'中性体型':'预测体型');
