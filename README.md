@@ -4,6 +4,8 @@
 
 已连续评测 16 人的 133,800 对图像。在完整测试集的 **24,012 对图像**上，部署版 F3（seed 17）将左相机系 13 关节绝对 MPJPE 从 **60.29 降至 58.79 mm**，加速度误差从 **26.53 降至 20.74 mm/帧²**。93 条测试序列中有 67 条的绝对误差降低。全量评测按帧等权，下方原始抽样实验按人物和种子等权。
 
+**[原始 EgoSMPLX 单目基线](results/snapshot11/README.md)** 直接使用作者的 `snapshot_11.pth.tar`，仅按 RW 相机标定重建采样网格。完整测试集左目绝对 MPJPE 按帧等权为 **78.35 mm**，按人物等权为 **78.55 mm**。同一批测试帧上，适配后的单目 F0 与双目时序 F3 分别为 60.29 和 58.79 mm（帧等权）。[计算过程与权重来源](results/snapshot11/README.md#从权重到关节) · [逐帧误差](results/snapshot11/frames.npz)
+
 [**打开三维查看器**](https://lixiaoxuan2001.github.io/stereo-egosmplx-study/)　·　[播放重建视频](https://lixiaoxuan2001.github.io/stereo-egosmplx-study/assets/motion.mp4)　·　[最终方案流程图](figures/pipeline.png)　·　[两个误差怎么算](study/metrics.md)　·　[模型代码](implementation/)
 
 **最终使用 Stereo EgoSMPLX（F3）。** 输入同一时刻的左右两张下视鱼眼图，结合当前帧和最多 7 帧历史，输出佩戴者的三维身体关节、SMPL-X 姿态、体型、位置和可选人体网格。视频和交互查看器展示的都是这套方案。
@@ -123,6 +125,7 @@ A100 80 GB 单卡实测。最终方案从内存 RGB 到关节平均 **19.35 ms**
 python3 -m pip install numpy
 python3 -B scripts/explain_metrics.py
 python3 -B scripts/recompute.py
+python3 -B scripts/snapshot11_results.py
 python3 -B -m unittest discover -s tests -v
 ```
 

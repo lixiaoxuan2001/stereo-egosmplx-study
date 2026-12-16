@@ -8,6 +8,7 @@ __pycache__/
 *.tar
 *.npz
 !results/full/frames.npz
+!results/snapshot11/frames.npz
 !docs/motion/S9.npz
 !docs/motion/S11.npz
 implementation/checkpoints/

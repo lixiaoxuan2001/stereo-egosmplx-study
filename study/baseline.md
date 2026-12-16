@@ -4,6 +4,8 @@
 
 F0 是 **E4 的左目单帧输出**，即已经适配 UnrealEgo-RW 的身体回归模型。它与后续双目模型使用相同的编码器、身体关节映射、左目采样网格和左相机坐标。在隔离新增模块贡献时，把 F0 作为起点。
 
+若要评估未经 RW 微调的原版，请看 [snapshot_11 全量单目基线](../results/snapshot11/README.md)。93 条测试序列、24,012 帧左图的绝对 MPJPE 为 78.35 mm（帧等权）或 78.55 mm（人物等权）。下文的 U1 使用同类 RW 标定网格，报告的是早期抽样结果。
+
 ## 1. 先核对采样坐标
 
 早期记录中的 264.71 mm 来自一个输入错位对照。[原采样器](https://github.com/naso06/EgoSMPLX/blob/61f624ffbd4c18cd8b4a193a00fc9dca81c69a19/main/transformer_utils/mmpose/models/backbones/undistort_transformer/undistort_patch.py) 的归一化坐标对应带水平边距的图像。[原数据加载代码](https://github.com/naso06/EgoSMPLX/blob/61f624ffbd4c18cd8b4a193a00fc9dca81c69a19/data/humandata.py#L999-L1009) 包含裁边步骤。直接套用在 872 × 872 方图上，中心在横向偏移约 109 像素。

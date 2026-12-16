@@ -1,0 +1,38 @@
+[
+  {
+    "pack": "test_L.npz",
+    "n": 32,
+    "mean_delta_mm": 9.946203499566764e-05,
+    "max_delta_mm": 0.0004182955017313361
+  },
+  {
+    "pack": "test_R.npz",
+    "n": 32,
+    "mean_delta_mm": 0.00010014081635745242,
+    "max_delta_mm": 0.0003588674881029874
+  },
+  {
+    "pack": "train_L.npz",
+    "n": 32,
+    "mean_delta_mm": 9.603995567886159e-05,
+    "max_delta_mm": 0.00032117535010911524
+  },
+  {
+    "pack": "train_R.npz",
+    "n": 32,
+    "mean_delta_mm": 9.151397534878924e-05,
+    "max_delta_mm": 0.0003371747734490782
+  },
+  {
+    "pack": "validation_L.npz",
+    "n": 32,
+    "mean_delta_mm": 9.333692287327722e-05,
+    "max_delta_mm": 0.0003713350452017039
+  },
+  {
+    "pack": "validation_R.npz",
+    "n": 32,
+    "mean_delta_mm": 9.102474723476917e-05,
+    "max_delta_mm": 0.0003217581252101809
+  }
+]
