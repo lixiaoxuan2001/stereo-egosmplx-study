@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UnrealEgo-RW 全量评测 · Stereo EgoSMPLX</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header class="bar"><a href="../">← Stereo EgoSMPLX</a><a href="https://github.com/lixiaoxuan2001/stereo-egosmplx-study/tree/main/results/full">报告与数据下载 ↗</a></header>
+<div class="eyebrow">F3　 /　 SEED 17　 /　 133,800 PAIRS</div>
+<h1>UnrealEgo-RW 全量评测</h1>
+<div class="bar">
+<nav id="splits" aria-label="数据划分"><button value="test" aria-pressed="true">测试</button><button value="validation" aria-pressed="false">验证</button><button value="train" aria-pressed="false">训练</button></nav>
+<label>人物 <select id="person"></select></label>
+</div>
+<p id="coverage" aria-live="polite"></p>
+<div id="stats"></div>
+<section>
+<div class="bar"><h2>逐帧绝对 MPJPE <small>mm</small></h2><label>序列 <select id="seq"></select></label></div>
+<div class="bar detail"><strong id="info"></strong><div class="legend"><span class="c0">F0 单目</span><span class="c3">F3 双目时序</span></div></div>
+<canvas id="plot" role="img" aria-label="当前序列中两种模型的绝对关节误差随帧号变化的曲线"></canvas>
+<input id="frame" type="range" min="0" step="1" aria-label="序列内帧号">
+<div class="bar label"><span id="cursor"></span><span id="values"></span></div>
+</section>
+<section>
+<div class="bar"><h2>同帧比较</h2><label>排序 <select id="order"><option value="id">序列编号</option><option value="worst">双目误差从高到低</option><option value="gain">改善最多在前</option><option value="loss">退化最多在前</option></select></label></div>
+<p>选择序列编号可查看曲线。改善量为 F0 减 F3，正值表示双目时序误差较低。</p>
+<div class="scroll"><table>
+<thead><tr><th>序列</th><th>人物</th><th>帧数</th><th>F0 绝对</th><th>F3 绝对</th><th>改善量</th><th>F3 相对</th><th>F3 PA</th><th>F3 深度</th><th>F3 加速度</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+</section>
+<footer>按帧等权，左相机坐标系 13 个身体关节。相对误差减去各自双髋中心，PA 允许逐帧相似变换。距离单位为 mm，加速度单位为 mm/帧²，按序列内有效三帧窗口等权。S1 使用平均外参。F0 仅用当前左图，F3 读取当前左右图及最多 7 帧历史。部分测试片段曾参与工程选型。</footer>
+<noscript>启用 JavaScript 即可查看数据。也可通过页面上方的报告链接下载统计表。</noscript>
+</main>
+<script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>

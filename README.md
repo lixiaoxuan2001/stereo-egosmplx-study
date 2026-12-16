@@ -1,5 +1,9 @@
 # Stereo EgoSMPLX · 下视双目人体重建
 
+**[UnrealEgo-RW 全量评测](results/full/README.md)　·　[逐帧查看 591 条序列](https://lixiaoxuan2001.github.io/stereo-egosmplx-study/full/)　·　[完整指标表](results/full/summary.csv)**
+
+已连续评测 16 人的 133,800 对图像。在完整测试集的 **24,012 对图像**上，部署版 F3（seed 17）将左相机系 13 关节绝对 MPJPE 从 **60.29 降至 58.79 mm**，加速度误差从 **26.53 降至 20.74 mm/帧²**。93 条测试序列中有 67 条的绝对误差降低。全量评测按帧等权，下方原始抽样实验按人物和种子等权。
+
 [**打开三维查看器**](https://lixiaoxuan2001.github.io/stereo-egosmplx-study/)　·　[播放重建视频](https://lixiaoxuan2001.github.io/stereo-egosmplx-study/assets/motion.mp4)　·　[最终方案流程图](figures/pipeline.png)　·　[两个误差怎么算](study/metrics.md)　·　[模型代码](implementation/)
 
 **最终使用 Stereo EgoSMPLX（F3）。** 输入同一时刻的左右两张下视鱼眼图，结合当前帧和最多 7 帧历史，输出佩戴者的三维身体关节、SMPL-X 姿态、体型、位置和可选人体网格。视频和交互查看器展示的都是这套方案。
@@ -8,7 +12,7 @@
 
 F1 和 F2 是为了看清右图和历史帧分别带来多少改善而保留的两组对照。**实际运行直接选择一次 `--model F3` 即可**，无需依次运行四个模型。[默认配置的选择记录](results/decision.json)
 
-## 1. 最终双目方案比单目基线好多少
+## 1. 原始抽样实验中，最终双目方案比单目基线好多少
 
 在相同的 **960 帧**上，双目方案把 13 个身体关节的平均绝对误差从 **59.02 降至 57.43 mm**。在另一批 3,000 帧上，绝对误差从 61.22 降至 59.25 mm。
 

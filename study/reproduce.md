@@ -4,6 +4,8 @@
 
 ## 1. 统计和图表
 
+完整数据集评测可运行 `python3 -B scripts/full_results.py`，复核 [591 条序列的结果](../results/full/README.md) 和逐帧误差页。下列流程对应早期抽样实验。
+
 在仓库根目录运行，建议使用 Python 3.11 以上版本。
 
 ```bash

@@ -12,7 +12,7 @@
 <nav><span>UNREALEGO-RW　 /　3D BODY TRACKING</span><a href="https://github.com/lixiaoxuan2001/stereo-egosmplx-study">GitHub 仓库 ↗</a></nav>
 <header><h1>Stereo EgoSMPLX</h1>
 <p>下视双目人体重建　·　8 帧因果记忆</p></header>
-<div class="intro"><p><strong>最终方案是 Stereo EgoSMPLX（F3）</strong>，使用同步左右图和最多 7 帧历史。单目基线（F0）只用左图。</p><div class="row tools"><a href="#method">完整流程图</a><a href="#metrics-demo">三帧算例</a><a href="#results">基线与最终结果</a></div></div>
+<div class="intro"><p><strong>完整测试集 24,012 对图像</strong>，F3 使用同步左右图和最多 7 帧历史，将单目 F0 的绝对 MPJPE 从 60.29 降至 58.79 mm（seed 17）。</p><div class="row tools"><a href="full/">全量评测 · 591 条序列 ↗</a><a href="#method">完整流程图</a><a href="#metrics-demo">三帧算例</a><a href="#results">抽样实验</a></div></div>
 <div class="deck">
 <section class="viewer">
 <div class="row"><h2>三维人体</h2><label>片段 <select id="person"><option>S9</option><option>S11</option></select></label></div>
@@ -68,7 +68,7 @@
 <p class="small">上方算例随视频和关节变化。下方主表先在每段内平均 13 个关节的全部有效项，再按人物和种子汇总。主测的 30 段各有 32 帧，每种子共有 12,480 个深度差和 11,700 个三帧窗口。时间步长取一帧，25 fps 只用于播放。<a href="https://github.com/lixiaoxuan2001/stereo-egosmplx-study/blob/main/study/metrics.md">公式和主表复算 ↗</a></p>
 </section>
 <section id="results">
-<div class="row"><h2>单目基线与最终双目方案</h2>
+<div class="row"><h2>抽样实验 · 单目基线与最终双目方案</h2>
 <div class="row tools"><select id="split" aria-label="数据集"><option value="new">主测 · 960 帧</option><option value="old">复验 · 3,000 帧</option><option value="fresh">补充 · 120 帧</option><option value="new_S1">S1 · 480 帧</option><option value="fresh_S1">S1 · 672 帧</option><option value="val">验证 · 3,000 帧</option></select>
 <select id="seed" aria-label="训练种子"><option value="all">三种子均值</option><option value="17">种子 17</option><option value="42">种子 42</option><option value="73">种子 73</option></select></div></div>
 <label class="switch"><input type="checkbox" id="ablations">显示两组消融对照（误差和速度表）</label>

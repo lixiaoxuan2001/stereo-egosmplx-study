@@ -1,0 +1,19 @@
+{
+  "train": {
+    "frames": 79705,
+    "sequences": 402,
+    "sha256": "91e596f907c15dea46f16ae841e0af9e0ce545e38aedefebd717a4951ef408f5"
+  },
+  "validation": {
+    "frames": 30083,
+    "sequences": 96,
+    "sha256": "c311887667594dc5e68d1b2eba1f3fe5f07163ae5527824e161829a4ec07f614"
+  },
+  "test": {
+    "frames": 24012,
+    "sequences": 93,
+    "sha256": "874fd964cfa424881e61c2fb00c5316739ac261b4bc67e60c4daec9106daa9b6"
+  },
+  "max_score_diff_mm": 7.105427357601002e-15,
+  "max_aggregation_diff": 2.1316282072803006e-14
+}

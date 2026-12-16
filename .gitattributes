@@ -4,3 +4,4 @@
 *.jpg binary
 *.pdf binary
 docs/data/*.js -diff linguist-generated=true
+docs/full/data.js -diff linguist-generated=true
